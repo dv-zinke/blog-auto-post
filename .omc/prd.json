@@ -1,0 +1,147 @@
+{
+  "project": "automated-travel-blog-posting",
+  "description": "Fully automated travel/hotel blog posting system with SEO, AI content, images, translation, and Blogger publishing",
+  "created": "2026-03-11",
+  "stories": [
+    {
+      "id": "US-001",
+      "title": "Project Foundation & Configuration",
+      "priority": 1,
+      "passes": true,
+      "acceptanceCriteria": [
+        "Python 3.11+ project structure with src/ layout exists",
+        "pyproject.toml with all dependencies (google-generativeai, google-api-python-client, requests, beautifulsoup4, pillow)",
+        ".env.example file with all required environment variables (GEMINI_API_KEY, BLOGGER_API_KEY, BLOG_ID, AFFILIATE_IDS)",
+        "config.py module loads environment variables and provides typed configuration",
+        "Logging configured with file and console handlers"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "SEO Keyword Research Module",
+      "priority": 2,
+      "passes": true,
+      "acceptanceCriteria": [
+        "src/seo/keyword_researcher.py module exists",
+        "fetch_trending_keywords() returns list of keywords with search_volume and competition",
+        "Uses Google Trends or free keyword API",
+        "Filters keywords by travel/hotel niche relevance",
+        "Returns minimum 10 keywords per call",
+        "Unit tests in tests/test_seo.py pass"
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Content Generation with Gemini AI",
+      "priority": 3,
+      "passes": true,
+      "acceptanceCriteria": [
+        "src/content/generator.py module exists",
+        "generate_article(keyword, language) returns 1000-2000 word article",
+        "Uses Google Gemini API (free tier)",
+        "Content includes proper HTML formatting for Blogger",
+        "Content quality check: readable, structured with headers",
+        "Rate limiting respects Gemini free tier limits (1M tokens/day)",
+        "Unit tests in tests/test_content.py pass"
+      ]
+    },
+    {
+      "id": "US-004",
+      "title": "Content Enrichment & Affiliate Links",
+      "priority": 4,
+      "passes": true,
+      "acceptanceCriteria": [
+        "src/content/enricher.py module exists",
+        "inject_affiliate_links(content, hotels) inserts Booking.com/Agoda affiliate links",
+        "Affiliate links use configured partner IDs from env",
+        "Links are properly formatted HTML with tracking parameters",
+        "Unit tests verify link injection works correctly"
+      ]
+    },
+    {
+      "id": "US-005",
+      "title": "Image Generation/Sourcing",
+      "priority": 5,
+      "passes": true,
+      "acceptanceCriteria": [
+        "src/images/generator.py module exists",
+        "generate_image(keyword) returns image URL or downloads image locally",
+        "Uses Gemini image generation or Unsplash API (free tier)",
+        "Images are travel/hotel relevant",
+        "Image URLs are valid and accessible",
+        "Unit tests in tests/test_images.py pass"
+      ]
+    },
+    {
+      "id": "US-006",
+      "title": "Multi-language Translation",
+      "priority": 6,
+      "passes": true,
+      "acceptanceCriteria": [
+        "src/translation/translator.py module exists",
+        "translate(content, target_lang) returns translated content",
+        "Supports English (primary) + at least 1 additional language (Korean, Japanese, or Spanish)",
+        "Uses Gemini for translation (free tier)",
+        "HTML structure preserved during translation",
+        "Unit tests verify translation works"
+      ]
+    },
+    {
+      "id": "US-007",
+      "title": "Blogger API Publisher",
+      "priority": 7,
+      "passes": true,
+      "acceptanceCriteria": [
+        "src/publisher/blogger.py module exists",
+        "publish_post(title, content, labels, images) posts to Blogger via API v3",
+        "OAuth2 authentication configured for Blogger API",
+        "Posts include proper labels/tags for SEO",
+        "Returns published post URL on success",
+        "Error handling for API failures",
+        "Unit tests with mocked API pass"
+      ]
+    },
+    {
+      "id": "US-008",
+      "title": "Pipeline Orchestration",
+      "priority": 8,
+      "passes": true,
+      "acceptanceCriteria": [
+        "src/pipeline/runner.py orchestrates full pipeline",
+        "Pipeline stages: SEO -> Content -> Enrich -> Image -> Translate -> Publish",
+        "Each stage logs progress and errors",
+        "Pipeline can process multiple keywords in one run",
+        "Configuration for posts_per_run (default 5-10)",
+        "Integration test verifies end-to-end flow with mocked APIs"
+      ]
+    },
+    {
+      "id": "US-009",
+      "title": "CLI Entry Point & Scheduling",
+      "priority": 9,
+      "passes": true,
+      "acceptanceCriteria": [
+        "src/main.py provides CLI entry point",
+        "python -m src.main --run executes one pipeline run",
+        "python -m src.main --dry-run shows what would be posted",
+        "Cron example provided in README for daily execution",
+        "Logging outputs to file and console",
+        "Exit codes: 0=success, 1=error"
+      ]
+    },
+    {
+      "id": "US-010",
+      "title": "End-to-End Verification",
+      "priority": 10,
+      "passes": true,
+      "acceptanceCriteria": [
+        "Full pipeline runs without errors in dry-run mode",
+        "All unit tests pass (pytest)",
+        "Test coverage > 70%",
+        "README.md with setup instructions exists",
+        "Sample .env file with all required variables documented",
+        "Manual test: at least 1 post successfully published to test blog"
+      ]
+    }
+  ]
+}

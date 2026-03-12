@@ -1,0 +1,17 @@
+# Core dependencies
+google-generativeai>=0.8.0
+google-api-python-client>=2.100.0
+python-dotenv>=1.0.0
+pytrends>=4.9.2
+
+# HTTP and parsing
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# Image processing
+pillow>=10.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0

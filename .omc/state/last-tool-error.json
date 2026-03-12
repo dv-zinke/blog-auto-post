@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"source venv/bin/activate && python -m pytest tests/test_publisher.py -v\",\"description\":\"Run publisher tests after status_code fixes\"}",
+  "error": "Exit code 1\n============================= test session starts ==============================\nplatform darwin -- Python 3.14.0, pytest-9.0.2, pluggy-1.6.0 -- /Users/heejune/Desktop/projects/opencode/blog/venv/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/heejune/Desktop/projects/opencode/blog\nconfigfile: pyproject.toml\nplugins: mock-3.15.1, cov-7.0.0\ncollecting ... collected 22 items\n\ntests/test_publisher.py::TestPublishResult::test_publish_result_success PASSED [  4%]\ntests/test_publisher....",
+  "timestamp": "2026-03-11T09:11:22.392Z",
+  "retry_count": 2
+}
